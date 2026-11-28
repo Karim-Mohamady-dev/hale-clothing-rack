@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: #faf9f4; color: #2e3229; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, span, dd { text-wrap: pretty; }
+
+.rail-scroll { scrollbar-width: thin; scrollbar-color: #b9c4ae transparent; }
+.rail-scroll::-webkit-scrollbar { height: 6px; }
+.rail-scroll::-webkit-scrollbar-thumb { background: #b9c4ae; border-radius: 999px; }
+.rail-scroll::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes fly-arc { 0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.18) rotate(-14deg); opacity: 0.9; } }
+.fly-clone { animation: fly-arc 0.65s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
+
+@keyframes badge-pop { 0% { transform: scale(1); } 40% { transform: scale(1.6); } 100% { transform: scale(1); } }
+.badge-pop { animation: badge-pop 0.45s ease; }
+
+@keyframes sway { 0%, 100% { transform: rotate(-0.9deg); } 50% { transform: rotate(0.9deg); } }
+.garment-sway { transform-origin: top center; animation: sway 6s ease-in-out infinite; }
+.garment-sway:hover { animation-play-state: paused; }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-up { animation: fade-up 0.5s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .garment-sway, .fly-clone, .badge-pop, .fade-up { animation: none; }
+}
