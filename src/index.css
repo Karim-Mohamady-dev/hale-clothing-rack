@@ -1,35 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap');
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Karla:wght@400;500;600&family=DM+Mono:wght@400;500&family=Almarai:wght@400;700&display=swap');
+@import 'tailwindcss';
 
 @theme {
-  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: 'Tinos', 'Almarai', system-ui, sans-serif;
+  --font-sans: 'Karla', 'Almarai', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+  --color-paper: #faf6f0;
+  --color-panel: #fffdfa;
+  --color-ink: #221c19;
+  --color-muted: #6d605a;
+  --color-line: #e8ded2;
+  --color-accent: #9d174d;
+  --color-onaccent: #fff5f9;
+  --radius: 3px;
 }
 
 html { scroll-behavior: smooth; }
-body { font-family: var(--font-sans); background: #faf9f4; color: #2e3229; }
-h1, h2, h3, h4 { text-wrap: balance; }
-p, li, span, dd { text-wrap: pretty; }
-
-.rail-scroll { scrollbar-width: thin; scrollbar-color: #b9c4ae transparent; }
-.rail-scroll::-webkit-scrollbar { height: 6px; }
-.rail-scroll::-webkit-scrollbar-thumb { background: #b9c4ae; border-radius: 999px; }
-.rail-scroll::-webkit-scrollbar-track { background: transparent; }
-
-@keyframes fly-arc { 0% { transform: translate(0,0) scale(1) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0.18) rotate(-14deg); opacity: 0.9; } }
-.fly-clone { animation: fly-arc 0.65s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
-
-@keyframes badge-pop { 0% { transform: scale(1); } 40% { transform: scale(1.6); } 100% { transform: scale(1); } }
-.badge-pop { animation: badge-pop 0.45s ease; }
-
-@keyframes sway { 0%, 100% { transform: rotate(-0.9deg); } 50% { transform: rotate(0.9deg); } }
-.garment-sway { transform-origin: top center; animation: sway 6s ease-in-out infinite; }
-.garment-sway:hover { animation-play-state: paused; }
-
-@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.fade-up { animation: fade-up 0.5s ease both; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .garment-sway, .fly-clone, .badge-pop, .fade-up { animation: none; }
-}
+body { background-color: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; font-weight: 600; }
+p { text-wrap: pretty; }
+html[dir='rtl'] body { font-family: 'Almarai', system-ui, sans-serif; }
+html[dir='rtl'] h1, html[dir='rtl'] h2, html[dir='rtl'] h3 { font-family: 'Almarai', system-ui, sans-serif; letter-spacing: 0; }
+.mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+html[dir='rtl'] .mono { font-family: 'Almarai', system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
